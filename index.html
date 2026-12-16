@@ -1231,7 +1231,6 @@ else
 
 
 function openTextInProgram(prm) {
-	console.log("function entered")
 	let OB = programOpeningList.find((e) => e.name === prm) ?? alert("that option has a improper value in the click event thing")
 	let URL = openInProgramMakeLink(structuredClone(OB.exp))
 	window.open(URL, "_blank")
