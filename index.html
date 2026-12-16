@@ -1152,7 +1152,11 @@ I had used a <b>version compiled into a colrv0 tff file from https://github.com/
         }
       }
     })
-    
+
+
+
+
+	  
     function showProgramOpeningModal() {
       openProgramDialog.showModal()
     }
@@ -1161,63 +1165,134 @@ I had used a <b>version compiled into a colrv0 tff file from https://github.com/
       
       openProgramDialog.close()
     }
-    
-    //openTextInProgram('wolframAlpha')
-    const programOpeningList = {
-      overpassTurbo: {startUrl: "https://overpass-turbo.eu/index.html?Q=", endUrl: "", formatMode: "urlEncode"},
-      JSONLint: {startUrl: "https://jsonlint.com/?json=", endUrl: "", formatMode: "urlEncodePluses"},
-      //https://www.wolframalpha.com/input?i=
-      wolframAlpha: {startUrl: "https://www.wolframalpha.com/input?i=", endUrl: "", formatMode: "urlEncodePluses"},
-      cyberChef: {startUrl: "https://gchq.github.io/CyberChef/#input=", endUrl: "&ienc=65001", formatMode: "cyberChef"},
-			reddit: {startUrl: "https://www.reddit.com/submit?text=", endUrl: "&title=", formatMode: "urlEncodePluses", title: {
-				endUrl: "", formatMode: "urlEncodePluses"
-			}, },
-			
-			deepl: {startUrl: "https://www.deepl.com/translator#en/de/", endUrl: "", formatMode: "urlEncode"},
-			googleTranslate: {startUrl: "https://translate.google.com/?text=", endUrl: "", formatMode: "urlEncodePluses"},
-			libreTranslate: {startUrl: "https://libretranslate.com/?source=auto&q=", endUrl: "", formatMode: "urlEncodePluses"},
-			apertium: {startUrl: "https://www.apertium.org/index.html#?q=", endUrl: "", formatMode: "urlEncodePluses"},
-			
-			google: {startUrl: "http://google.com/search?q=", endUrl: "", formatMode: "urlEncodePluses"},
-			bing: {startUrl: "https://www.bing.com/search?q=", endUrl: "", formatMode: "urlEncodePluses"},
-			yahoo: {startUrl: "https://search.yahoo.com/search?p=", endUrl: "", formatMode: "urlEncodePluses"},
-			duckduckgo: {startUrl: "https://duckduckgo.com/?q=", endUrl: "", formatMode: "urlEncodePluses"},
-			yandex: {startUrl: "https://yandex.com/search/?text=", endUrl: "", formatMode: "urlEncodePluses"},
-			ecosia: {startUrl: "https://www.ecosia.org/search?q=", endUrl: "", formatMode: "urlEncodePluses"},
-    }
-    
-    function openTextInProgram(programKey) {
-      const format = programOpeningList[programKey].formatMode
-      let encodedText, url;
-			let encodedTitle = ""
-      //console.log(format, DISPLAY.innerText)
-			encodedText = doFormatting(format, DISPLAY.innerText)
-      
-      
-      url = programOpeningList[programKey].startUrl + encodedText + programOpeningList[programKey].endUrl
+	  
+let programOpeningList = [
+{name: "overpassTurbo", cata: "tools", exp: ["https://overpass-turbo.eu/index.html?Q=", {f: "urlEncode", i: "{{text}}"}]},
+{name: "JSONLint", cata: "tools", exp: ["https://jsonlint.com/?json=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "wolframAlpha", cata: "tools", exp: ["https://www.wolframalpha.com/input?i=", {f: "urlEncodePluses", i: "{{text}}"}]},
 
-			if(programOpeningList[programKey].title != null) { // check for gay nullish guys :3
-				encodedTitle = doFormatting(programOpeningList[programKey].title.formatMode, filenameInput.value)
-				url += encodedTitle + programOpeningList[programKey].title.endUrl
-			}
-			
-    	window.open(url, "_blank")
-    }
+{name: "cyberChef", cata: "tools", exp: [
+	"https://gchq.github.io/CyberChef/#input=", 
+	{ f: "urlEncodePluses", i: {
+		f: "replaceAll", i: [
+			{ f: "base64Encode", i: "{{text}}" },
+			"=",
+			""
+		]
+	}}, 
+	"&ienc=65001"
+]},
 
-		function doFormatting(format, text) {
+{name: "reddit", cata: "other", exp: [
+	"https://www.reddit.com/submit?text=", {f: "urlEncodePluses", i: "{{text}}"},
+	"&title=", {f: "urlEncodePluses", i: "{{title}}"},
+]},
+
+{name: "deepl", cata: "translate", exp: ["https://www.deepl.com/translator#en/de/", {f: "urlEncode", i: "{{text}}"}]},     
+{name: "googleTranslate", cata: "translate", exp: ["https://translate.google.com/?text=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "libreTranslate", cata: "translate", exp: ["https://libretranslate.com/?source=auto&q=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "apertium", cata: "translate", exp: ["https://www.apertium.org/index.html#?q=", {f: "urlEncodePluses", i: "{{text}}"}]},
+
+{name: "google", cata: "searchEngine", exp: ["http://google.com/search?q=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "bing", cata: "searchEngine", exp: ["https://www.bing.com/search?q=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "yahoo", cata: "searchEngine", exp: ["https://search.yahoo.com/search?p=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "duckduckgo", cata: "searchEngine", exp: ["https://duckduckgo.com/?q=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "yandex", cata: "searchEngine", exp: ["https://yandex.com/search/?text=", {f: "urlEncodePluses", i: "{{text}}"}]},
+{name: "ecosia", cata: "searchEngine", exp: ["https://www.ecosia.org/search?q=", {f: "urlEncodePluses", i: "{{text}}"}]}
+
+
+];
+
+
+/*
+if obj
+	obj.i = THIS(obj.i)
+
+	obj = format(obj.f, obj.i)
+
+	return obj;
+	
+
+if arr
+	arr = arr.map((e) => THIS(e))
+
+	return arr;
+
+
+else
+	if === "{{text}}"
+		this = DISPLAY.innerText;
+
+	if === "{{title}}"
+		this = i forgot how 2 get title;
+
+	return this;
+*/
+
+
+function openInProgram(prm) {
+	let OB = programOpeningList.find((e) => e.name === prm) ?? alert("that option has a improper value in the click event thing")
+	let URL = openInProgramMakeLink(structuredClone(OB.exp))
+	window.open(URL, "_blank")
+}
+
+
+
+function openInProgramMakeLink(EXP) {
+	const arr = openInProgramCollapse(EXP);
+	return doFormatting("join", arr);
+
+}
+
+function openInProgramCollapse(EXP) {
+	if (Array.isArray(EXP)) {
+		EXP = EXP.map((E) => openInProgramCollapse(E)); //this takes every element of the array and runs this function on it
+
+		return EXP; //return the flattened array
+
+	} else if(typeof EXP === "object" && EXP !== null) { //stupid javascirpt null is not an object
+		EXP.i = openInProgramCollapse(EXP.i)  //flatten the array or do nothing/{{text}} if its not an array
+		return doFormatting(EXP.f, EXP.i) //replace the object with a number
+	} else {
+		if (EXP === "{{text}}")
+			EXP = DISPLAY.innerText;
+
+		if (EXP === "{{title}}")
+			EXP = filenameInput.value;
+
+		return EXP;
+	}
+}
+
+
+
+
+function doFormatting(format, text) {
 			
-			if(format === "urlEncode") {
-        return encodeURIComponent(text);
-      } else if(format === "urlDecode") {
-				return  decodeURIComponent(text);
-			} else if(format === "base64Encode") {
-        return Base64Plus.encode(text)
-			} else if(format === "urlEncodePluses") {
-        return encodeURIComponent(text).replaceAll("%20", "+")
-      } else if(format === "cyberChef") {
-        return encodeURIComponent(Base64Plus.encode(text).replaceAll("=", ""));
-      }
+	if(format === "urlEncode") {
+		return encodeURIComponent(text);
+	} else if(format === "urlDecode") {
+		return  decodeURIComponent(text.replaceAll("+", "%20")); //they should make decodeURIcomponent do this natively
+	} else if(format === "base64Encode") {
+		return Base64Plus.encode(text);
+	} else if(format === "base64Decode") {
+		return Base64Plus.decode(text);
+	} else if(format === "urlEncodePluses") {
+		return encodeURIComponent(text).replaceAll("%20", "+"); //not strictly compliant, but its good enough
+	} else if(format === "replaceAll") {
+		let searcher = text[1];
+		if ( text[1].startsWith("/") && text[1].endsWith("/") ) {
+			searcher = new RegExp(text[1].slice(0, -1).slice(1), "g"); //g means global, that magic just removes the outer slashes
 		}
+		return text[0].replaceAll(searcher, text[2]);
+	} else if(format === "join") {
+		return text.join("");
+	}
+}
+
+
+
+	  
 
 
 		
