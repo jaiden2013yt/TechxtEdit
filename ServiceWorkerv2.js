@@ -6,6 +6,7 @@ const corsAllowedURLs = [
 	"https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDFwmdTQ3jw.woff2",
 	"https://fonts.gstatic.com/s/tangerine/v18/Iurd6Y5j_oScZZow4VO5srNZi5FN.woff2",
 	"https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji/font/OpenMoji-color-glyf_colr_0/OpenMoji-color-glyf_colr_0.woff2",
+	"https://cdn.jsdelivr.net/npm/json-6@1.1.9/dist/index.min.js",
 ]
 
 const PopulateCache = async (fileList) => {
