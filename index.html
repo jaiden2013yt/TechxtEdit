@@ -1192,7 +1192,13 @@ let programOpeningList = [
 {name: "yandex", cata: "searchEngine", exp: ["https://yandex.com/search/?text=", {f: "urlEncodePluses", i: "{{text}}"}]},
 {name: "ecosia", cata: "searchEngine", exp: ["https://www.ecosia.org/search?q=", {f: "urlEncodePluses", i: "{{text}}"}]},
 
-{name: "Data Url", cata: "other", exp: ["data:text/html,", {f: "urlEncode", i: "{{text}}"}]},
+{name: "Data Url", cata: "other", exp:
+		[{f: "makeBlobUrl", i: 
+			{f: "join", i: ['<a href="',
+				{f: "join", i: ["data:text/html,", {f: "urlEncode", i: "{{text}}"}]}, //make the data url
+			'" style="width: 100vw; height: 100vh; font-size: 15vw;">open data url</a>']}
+		}]
+},
 {name: "Blob Url", cata: "other", exp: [{f: "makeBlobUrl", i: "{{text}}"}]},
 ];
 
