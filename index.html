@@ -264,24 +264,25 @@
   <button onclick="showProgramOpeningModal()">open text in program</button>
   
   <dialog id="openProgramDialog">
-    <button onclick="openTextInProgram('overpassTurbo')">overpass turbo</button>
-    <button onclick="openTextInProgram('JSONLint')">JSONLint</button>
-    <button onclick="openTextInProgram('wolframAlpha')">wolfram alpha</button>
-    <button onclick="openTextInProgram('cyberChef')">cyber chef</button>
-		<button onclick="openTextInProgram('reddit')">reddit</button>
+		<div id="openTextInProgramButtonCollectionDiv">
+	    <button onclick="openTextInProgram('overpassTurbo')">overpass turbo</button>
+	    <button onclick="openTextInProgram('JSONLint')">JSONLint</button>
+	    <button onclick="openTextInProgram('wolframAlpha')">wolfram alpha</button>
+	    <button onclick="openTextInProgram('cyberChef')">cyber chef</button>
+			<button onclick="openTextInProgram('reddit')">reddit</button>
 		
-		<button onclick="openTextInProgram('deepl')">deepl</button>
-		<button onclick="openTextInProgram('googleTranslate')">google translate</button>
-		<button onclick="openTextInProgram('libreTranslate')">libre translate</button>
-		<button onclick="openTextInProgram('apertium')">apertium</button>
+			<button onclick="openTextInProgram('deepl')">deepl</button>
+			<button onclick="openTextInProgram('googleTranslate')">google translate</button>
+			<button onclick="openTextInProgram('libreTranslate')">libre translate</button>
+			<button onclick="openTextInProgram('apertium')">apertium</button>
 
-		<button onclick="openTextInProgram('google')">google</button>
-		<button onclick="openTextInProgram('bing')">bing</button>
-		<button onclick="openTextInProgram('yahoo')">yahoo</button>
-		<button onclick="openTextInProgram('duckduckgo')">duckduckgo</button>
-		<button onclick="openTextInProgram('yandex')">yandex</button>
-		<button onclick="openTextInProgram('ecosia')">ecosia</button>
-		
+			<button onclick="openTextInProgram('google')">google</button>
+			<button onclick="openTextInProgram('bing')">bing</button>
+			<button onclick="openTextInProgram('yahoo')">yahoo</button>
+			<button onclick="openTextInProgram('duckduckgo')">duckduckgo</button>
+			<button onclick="openTextInProgram('yandex')">yandex</button>
+			<button onclick="openTextInProgram('ecosia')">ecosia</button>
+		</div> 
     <button onclick="hideProgramOpeningModal()">close</button>
   </dialog>
   
@@ -455,6 +456,7 @@ I had used a <b>version compiled into a colrv0 tff file from https://github.com/
     const replaceTextIsCaps = document.getElementById("replaceTextIsCaps")
     const fontOverlaySelectionSelect = document.getElementById("fontOverlaySelectionSelect")
     const openProgramDialog = document.getElementById("openProgramDialog")
+		const openTextInProgramButtonCollectionDiv = document.getElementById("openTextInProgramButtonCollectionDiv")
     const fontSavingMethodSelect = document.getElementById("fontSavingMethodSelect")
 		const importSaveFileInput = document.getElementById("importSaveFileInput")
 		const editorHeightSlider = document.getElementById("editorHeightSlider")
@@ -474,7 +476,7 @@ I had used a <b>version compiled into a colrv0 tff file from https://github.com/
 		
 		const encodeDecodeDialog = document.getElementById("encodeDecodeDialog")
 		
-
+		
 		
 	  let HTMLdisplayIframe;
     async function displayFileText() {
@@ -1231,6 +1233,15 @@ else
 	return this;
 */
 
+/* populate the dom with buttons uwu */
+programOpeningList.forEach((e)=>{
+	let b = document.createElement("button");
+	b.innerText = e.name;
+	b.onclick = ()=>{openTextInProgram(e.name)};
+	openTextInProgramButtonCollectionDiv.append(b);
+})
+
+		
 
 function openTextInProgram(prm) {
 	let OB = programOpeningList.find((e) => e.name === prm) ?? alert("that option has a improper value in the click event thing")
