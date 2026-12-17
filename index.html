@@ -1199,9 +1199,10 @@ let programOpeningList = [
 {name: "yahoo", cata: "searchEngine", exp: ["https://search.yahoo.com/search?p=", {f: "urlEncodePluses", i: "{{text}}"}]},
 {name: "duckduckgo", cata: "searchEngine", exp: ["https://duckduckgo.com/?q=", {f: "urlEncodePluses", i: "{{text}}"}]},
 {name: "yandex", cata: "searchEngine", exp: ["https://yandex.com/search/?text=", {f: "urlEncodePluses", i: "{{text}}"}]},
-{name: "ecosia", cata: "searchEngine", exp: ["https://www.ecosia.org/search?q=", {f: "urlEncodePluses", i: "{{text}}"}]}
+{name: "ecosia", cata: "searchEngine", exp: ["https://www.ecosia.org/search?q=", {f: "urlEncodePluses", i: "{{text}}"}]},
 
-
+{name: "Data Url", cata: "other", exp: ["data:text/html,", {f: "urlEncode", i: "{{text}}"}]},
+{name: "Blob Url", cata: "other", exp: [{f: "makeBlobUrl", i: "{{text}}"}]},
 ];
 
 
@@ -1288,7 +1289,14 @@ function doFormatting(format, text) {
 		return text[0].replaceAll(searcher, text[2]);
 	} else if(format === "join") {
 		return text.join("");
+	} else if(format === "makeBlobUrl") {
+		let u = URL.createObjectURL(new Blob([text], {type: "text/html"}));
+		setTimeout(()=>{
+			URL.revokeObjectURL(u);
+		}, (1*1000)) //race condition UwU~
+		return u;
 	}
+
 }
 
 
