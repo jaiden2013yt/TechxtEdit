@@ -1158,7 +1158,14 @@ I had used a <b>version compiled into a colrv0 tff file from https://github.com/
       openProgramDialog.close()
     }
 	  
-let programOpeningList = [
+let programOpeningList = { 
+	catas: [
+		["tools"],
+		["other"],
+		["translate"],
+		["searchEngine"], //no sub catas specified as they are optional
+	], 
+	prms: [
 {name: "overpassTurbo", cata: "tools", exp: ["https://overpass-turbo.eu/index.html?Q=", {f: "urlEncode", i: "{{text}}"}]},
 {name: "JSONLint", cata: "tools", exp: ["https://jsonlint.com/?json=", {f: "urlEncodePluses", i: "{{text}}"}]},
 {name: "wolframAlpha", cata: "tools", exp: ["https://www.wolframalpha.com/input?i=", {f: "urlEncodePluses", i: "{{text}}"}]},
@@ -1200,7 +1207,7 @@ let programOpeningList = [
 		}]
 },
 {name: "Blob Url", cata: "other", exp: [{f: "makeBlobUrl", i: "{{text}}"}]},
-];
+]};
 
 
 /*
@@ -1229,7 +1236,7 @@ else
 */
 
 /* populate the dom with buttons uwu */
-programOpeningList.forEach((e)=>{
+programOpeningList.prms.forEach((e)=>{
 	let b = document.createElement("button");
 	b.innerText = e.name;
 	b.onclick = ()=>{openTextInProgram(e.name)};
@@ -1240,7 +1247,7 @@ programOpeningList.forEach((e)=>{
 		
 
 function openTextInProgram(prm) {
-	let OB = programOpeningList.find((e) => e.name === prm) ?? alert("that option has a improper value in the click event thing")
+	let OB = programOpeningList.prms.find((e) => e.name === prm) ?? alert("that option has a improper value in the click event thing")
 	let URL = openInProgramMakeLink(structuredClone(OB.exp))
 	window.open(URL, "_blank")
 }
