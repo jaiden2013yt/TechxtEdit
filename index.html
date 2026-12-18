@@ -630,7 +630,7 @@ I had used a <b>version compiled into a colrv0 tff file from https://github.com/
       
       if (!replaceTextIsRegex.checked) {
         //escape regex ,,, i <3 code snippets from the internet
-        search = string.replace(/[/\-\\^$*+?.()|[\]{}]/g, '\\$&');
+        search = search.replace(/[/\-\\^$*+?.()|[\]{}]/g, '\\$&');
       } 
       
       try {
